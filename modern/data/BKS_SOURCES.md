@@ -13,10 +13,12 @@ There are 135 instances: the 134 in the official QAPLIB table, plus `esc32f`.
 - The official QAPLIB table at Lehigh:
   https://coral.ise.lehigh.edu/data-sets/qaplib/qaplib-problem-instances-and-solutions/.
   It was last updated in April 2012, so it does not include the changes below.
-- H. Mittelmann, *Improved QAPLIB lower bounds*, page dated 2026-08-26:
-  https://plato.asu.edu/ftp/qaplib_bounds.html. Use its lower bounds only. Its
-  upper-bound column is outdated for tai100a and has a typo for tai60a (see below).
-- Taillard's instance files, the Edinburgh DataShare QAPLIB archive (2022), and
+- H. Mittelmann, *Improved QAPLIB lower bounds*, bounds dated 2026-08-26, page
+  updated 2026-11-07: https://plato.asu.edu/ftp/qaplib_bounds.html. Use its
+  lower bounds only. Its upper-bound column is outdated for tai100a. Since
+  2026-11-07 it links to the updated table at https://tommanmaz.github.io/qap.html.
+- Taillard's instance files, the Edinburgh DataShare QAPLIB archive (2022,
+  doi:10.7488/ds/3428), and
   the GitHub mirrors mhahsler/qap and jeffrey-chr/ISA-QAP-Instances.
 - A. Misevičius et al., *Mathematics* 12(23):3726 (2024), Table 2 (BKVs for 140
   instances). Its tai100a value is not the latest.
@@ -72,7 +74,7 @@ fractional part is 0.002 or less, which is within numerical tolerance.
 | tai80b | 818415043 | 790015925 | 3.47 |
 | tai100b | 1185996137 | 1160455924 | 2.15 |
 | tai150b | 498896643 | 473337386 | 5.12 |
-| tai256c | 44759294 | 44445735 | 0.70 |
+| tai256c | 44759294 | 44445736 ‡ | 0.70 |
 | sko49 | 23386 | 22941 | 1.90 |
 | sko56 | 34458 | 33449 | 2.93 |
 | sko64 | 48498 | 47078 | 2.93 |
@@ -90,9 +92,12 @@ fractional part is 0.002 or less, which is within numerical tolerance.
 | wil50 | 48816 | 48397 | 0.86 |
 | wil100 | 273038 | 269313 | 1.36 |
 
-The tai256c lower bound was computed with QUADI (T. Baylis, quadi.dev) and is
-listed only on Mittelmann's page: no paper or quadi.dev page publishes it. The
-best bound in a peer-reviewed paper is 44200000: Fujii, Kim, Kojima,
+The tai256c lower bound (marked ‡) was computed with QUADI (T. Baylis,
+quadi.dev): 44445735.21, rounded up like the † bounds; Mittelmann's page lists
+it rounded down. On 2026-08-27 Baylis sent it to the QAPLIB maintainer,
+M. Anjos, with a dual certificate and a verifier; Anjos forwarded it here on
+2026-11-17. No paper publishes it. The best bound in a peer-reviewed paper is
+44200000: Fujii, Kim, Kojima,
 Mittelmann, Shinano, *Optimization Letters* 19(6):1075–1097 (2025),
 doi:10.1007/s11590-024-02157-2.
 
@@ -108,8 +113,6 @@ bound 269313.
   `.sln` headers.
 - The official `.sln` files for tai60a, tai80a, tho150, kra30a, kra30b, ste36c,
   tho30 and esc128 store the inverse permutation. `tai40a.sln` is numbered from 0.
-- Mittelmann's page gives 7505962 as the tai60a upper bound. That is a typo:
-  the verified BKS is 7205962, and the page's 15.1 % gap is computed from the typo.
 - Taillard's instance files still have older, worse values in their headers:
   tai50a 4941410, tai80a 13557864, tai150b 499348972, tai256c 44951708.
 
